@@ -20,7 +20,7 @@ ARG TOR_VERSION="0.4.9.18"
 
 ################################################################################
 # Tor Builder
-FROM alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf AS tor-builder
+FROM alpine:3.25@sha256:c0842bd71f735671dfed8716632d34c9774e108e836aaae37b7109f30ad238e1 AS tor-builder
 ARG TOR_VERSION
 
 # Install build dependencies
