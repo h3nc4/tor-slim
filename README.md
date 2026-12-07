@@ -10,9 +10,9 @@ Minimal steps to run the container as a Tor SOCKS5 proxy:
 
 ```bash
 # In case you want to build the image yourself instead of pulling it from Docker Hub:
-# docker build -t h3nc4/tor-slim .
+# docker build -t docker.io/h3nc4/tor-slim .
 
-docker run -d --name tor -p 9050:9050 h3nc4/tor-slim
+docker run -d --name tor -p 9050:9050 docker.io/h3nc4/tor-slim
 
 curl --socks5-hostname 127.0.0.1:9050 https://check.torproject.org/api/ip
 ```
@@ -30,7 +30,7 @@ So extra configuration can be dropped in without replacing the default `torrc`. 
 ```bash
 docker run -d --name tor -p 9050:9050 \
   -v ./my-service.conf:/etc/tor/torrc.d/my-service.conf:ro \
-  h3nc4/tor-slim
+  docker.io/h3nc4/tor-slim
 ```
 
 A bare directory path errors when `torrc.d` is empty or absent. The glob tolerates both, which is what lets the image start with nothing mounted there. To replace the configuration wholesale instead, mount over `/etc/tor/torrc`.
